@@ -1,0 +1,205 @@
+/* ==========================================================================
+   TDX SKILL — 2. SEMANTIC THEME TOKENS (Apple Light & Linear Dark)
+   Switch the entire UI's palette, elevation model, ambient lighting, and
+   glass physics by setting `data-theme="apple-light"` or
+   `data-theme="linear-dark"` on <html>.
+   Components reference ONLY these semantic tokens — zero per-component dark hacks.
+   ========================================================================== */
+
+/* ==========================================================================
+   2A. APPLE LIGHT MODE (Default / data-theme="apple-light")
+   Signature: Clean white & cool-warm gallery greys, saturated glassmorphism,
+   ultra-soft multi-layer diffused ambient shadows.
+   ========================================================================== */
+
+:root,
+[data-theme="apple-light"] {
+  color-scheme: light;
+
+  /* --- Layered Surfaces (Low -> High) --- */
+  --bg-canvas: #ffffff;             /* Main page canvas */
+  --bg-subtle: #f5f5f7;             /* Section bands / Bento tiles */
+  --bg-surface-1: #ffffff;          /* Elevated cards on subtle canvas */
+  --bg-surface-2: #fafafa;          /* Secondary interactive surface / Sidebar */
+  --bg-surface-3: #e8e8ed;          /* Hover / Active pill fill */
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-overlay: rgba(29, 29, 31, 0.36);
+
+  /* --- Text Hierarchy (4 calibrated tiers; avoids harsh pure #000000) --- */
+  --text-primary: #1d1d1f;          /* Headings & primary copy */
+  --text-secondary: #6e6e73;        /* Descriptions & secondary labels */
+  --text-tertiary: #86868b;         /* Captions & metadata */
+  --text-disabled: #aeaeb2;         /* Disabled state */
+  --text-on-accent: #ffffff;        /* Text over primary accent button */
+
+  /* --- Hairline Neutral Borders --- */
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.20);
+  --border-top-highlight: rgba(255, 255, 255, 0.85); /* Soft top gleam on glass */
+
+  /* --- Brand Accent & Focus Ring ---
+     Swap --accent-* only when adapting to a specific product's brand identity. */
+  --accent-primary: #0071e3;
+  --accent-primary-hover: #0077ed;
+  --accent-primary-subtle: rgba(0, 113, 227, 0.10);
+  --accent-ring: rgba(0, 113, 227, 0.35);
+
+  /* --- Semantic Status (Always pair with icon + label; never color alone) --- */
+  --status-success: #1f8a3c;
+  --status-success-bg: rgba(40, 205, 65, 0.12);
+  --status-success-border: rgba(31, 138, 60, 0.24);
+  --status-warning: #b25e09;
+  --status-warning-bg: rgba(255, 159, 10, 0.14);
+  --status-warning-border: rgba(178, 94, 9, 0.26);
+  --status-danger: #d70015;
+  --status-danger-bg: rgba(255, 59, 48, 0.12);
+  --status-danger-border: rgba(215, 0, 21, 0.24);
+  --status-info: #0071e3;
+  --status-info-bg: rgba(0, 113, 227, 0.10);
+  --status-info-border: rgba(0, 113, 227, 0.24);
+
+  /* --- Shadows & Surface Depth (Wide diffused multi-layer shadows + vibrant glass) --- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-card:
+    0 0 0 1px var(--border-subtle),
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    0 12px 32px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover:
+    0 0 0 1px var(--border-default),
+    0 8px 24px rgba(0, 0, 0, 0.06),
+    0 20px 48px rgba(0, 0, 0, 0.06);
+  --shadow-popover:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 16px 40px rgba(0, 0, 0, 0.12);
+
+  /* --- Calibrated Light & Optical Metallic Text Gradient --- */
+  --surface-card-bg: var(--bg-surface-1);
+  --backdrop-glass: blur(20px) saturate(180%);
+  --gradient-headline: linear-gradient(180deg, #1d1d1f 0%, #515154 100%);
+  --bg-ambient-spotlight: radial-gradient(
+    65% 50% at 50% 0%,
+    rgba(0, 113, 227, 0.05) 0%,
+    rgba(255, 255, 255, 0) 75%
+  );
+}
+
+/* ==========================================================================
+   2B. LINEAR DARK MODE (data-theme="linear-dark")
+   Signature: Obsidian canvas stepped incrementally upward in luminance,
+   1px top-rim inset lighting, subtle overhead spotlight (zero neon slop).
+   ========================================================================== */
+
+[data-theme="linear-dark"] {
+  color-scheme: dark;
+
+  /* --- Layered Surfaces (Higher elevation = subtly brighter neutral step) --- */
+  --bg-canvas: #08090a;             /* Deepest obsidian canvas */
+  --bg-subtle: #0e1012;             /* Sub-sections / Sidebar */
+  --bg-surface-1: #121417;          /* Standard card */
+  --bg-surface-2: #191b1f;          /* Dropdowns, popovers, hover elevation */
+  --bg-surface-3: #22252b;          /* Active pill, secondary button hover */
+  --bg-glass: rgba(14, 16, 18, 0.76);
+  --bg-overlay: rgba(0, 0, 0, 0.65);
+
+  /* --- Text Hierarchy (Glare-free soft white + balanced cool greys) --- */
+  --text-primary: #f7f8f8;
+  --text-secondary: #8a8f98;
+  --text-tertiary: #62666d;
+  --text-disabled: #45484e;
+  --text-on-accent: #ffffff;
+
+  /* --- Hairline Borders + Top-Edge Specular Highlight --- */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-top-highlight: rgba(255, 255, 255, 0.14);
+
+  /* --- Brand Accent & Focus Ring (Crisp calibrated Indigo) --- */
+  --accent-primary: #5e6ad2;
+  --accent-primary-hover: #6c79e6;
+  --accent-primary-subtle: rgba(94, 106, 210, 0.16);
+  --accent-ring: rgba(94, 106, 210, 0.45);
+
+  /* --- Semantic Status --- */
+  --status-success: #46a758;
+  --status-success-bg: rgba(70, 167, 88, 0.14);
+  --status-success-border: rgba(70, 167, 88, 0.28);
+  --status-warning: #e5a00d;
+  --status-warning-bg: rgba(229, 160, 13, 0.14);
+  --status-warning-border: rgba(229, 160, 13, 0.28);
+  --status-danger: #e5484d;
+  --status-danger-bg: rgba(229, 72, 77, 0.14);
+  --status-danger-border: rgba(229, 72, 77, 0.28);
+  --status-info: #5e6ad2;
+  --status-info-bg: rgba(94, 106, 210, 0.16);
+  --status-info-border: rgba(94, 106, 210, 0.30);
+
+  /* --- Shadows & Surface Effects (Depth via inset top-rim light + 1px hairline) --- */
+  --shadow-xs:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px var(--border-subtle),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-card:
+    inset 0 1px 0 0 var(--border-top-highlight),
+    0 0 0 1px var(--border-subtle),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px var(--border-default),
+    0 16px 40px rgba(0, 0, 0, 0.60);
+  --shadow-popover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px var(--border-default),
+    0 20px 56px rgba(0, 0, 0, 0.72);
+
+  /* --- Calibrated Light & Optical Metallic Text Gradient ---
+     Overhead top light (opacity 0.07–0.09) gives dark canvases quiet atmospheric depth
+     matching the top-rim card highlight — never flashy neon purple/cyan blobs. */
+  --surface-card-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  --backdrop-glass: blur(16px) saturate(140%);
+  --gradient-headline: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.68) 100%);
+  --bg-ambient-spotlight: radial-gradient(
+    70% 45% at 50% 0%,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(94, 106, 210, 0.08) 38%,
+    rgba(8, 9, 10, 0) 78%
+  );
+}
+
+/* ==========================================================================
+   THEME SWITCHING & TAILWIND v4 BRIDGE (Reference Snippets)
+   --------------------------------------------------------------------------
+   1) JavaScript Theme Toggle:
+      document.documentElement.setAttribute("data-theme", "linear-dark");
+      // or:
+      document.documentElement.setAttribute("data-theme", "apple-light");
+
+   2) Tailwind CSS v4 @theme bridge (add in main CSS when using Tailwind v4):
+      @theme inline {
+        --color-canvas: var(--bg-canvas);
+        --color-subtle: var(--bg-subtle);
+        --color-surface-1: var(--bg-surface-1);
+        --color-surface-2: var(--bg-surface-2);
+        --color-surface-3: var(--bg-surface-3);
+        --color-primary: var(--text-primary);
+        --color-secondary: var(--text-secondary);
+        --color-tertiary: var(--text-tertiary);
+        --color-accent: var(--accent-primary);
+        --color-border-subtle: var(--border-subtle);
+        --color-border-default: var(--border-default);
+        --font-display: var(--font-display);
+        --font-sans: var(--font-sans);
+        --font-mono: var(--font-mono);
+      }
+   ========================================================================== */
